@@ -290,8 +290,21 @@ const toraModal = LegoUI.createToraModal({
 const quizDataRaw = [
     {
         title: 'Q1. 産業財産権の保護対象（2025第1回共テ模試型）',
+        conceptCard: {"img": "./card_ip_4rights.jpg", "title": "🐧 1コマ図解：出願で並ぶ産業財産権 vs コタツ自動発生の著作権", "caption": "特許・意匠・商標は窓口で登録が必要！著作権はコタツで描いた瞬間に自動発生する無方式主義だよ。"},
         text: '図の4分類のうち、「これまでになかった高度なシステム・技術の発明」を保護する権利はどれか。',
-        svg: `<svg viewBox="0 0 380 62" width="100%" style="max-width:380px;"><rect x="14" y="14" width="80" height="34" rx="5" fill="#3B0764" stroke="#22D3EE"/><text x="54" y="35" fill="#FFF" font-size="10" text-anchor="middle">発明</text><rect x="104" y="14" width="80" height="34" rx="5" fill="#3B0764" stroke="#F472B6"/><text x="144" y="35" fill="#FFF" font-size="10" text-anchor="middle">外観</text><rect x="194" y="14" width="80" height="34" rx="5" fill="#3B0764" stroke="#FDE047"/><text x="234" y="35" fill="#FFF" font-size="10" text-anchor="middle">ロゴ</text><rect x="284" y="14" width="80" height="34" rx="5" fill="#3B0764" stroke="#86EFAC"/><text x="324" y="35" fill="#FFF" font-size="10" text-anchor="middle">表現</text></svg>`,
+        guideHint: '表1の「これまでにない高度な仕組み・発明」の行を見て、登録が必要な産業財産権から選ぼう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表1：知的財産権4分類の比較（産業財産権 × 著作権）</div>
+        <table class="mock-tbl">
+            <thead><tr><th>分類</th><th>守る対象の例</th><th>登録の要否</th><th>主な名称</th></tr></thead>
+            <tbody>
+                <tr><td><strong>技術</strong></td><td>これまでにない高度な仕組み・発明</td><td>出願・登録が必要</td><td class="q-blank" data-reveal="特許権">［ ？ ］</td></tr>
+                <tr><td><strong>外観</strong></td><td>物品の形・模様・画面デザイン</td><td>出願・登録が必要</td><td>意匠権</td></tr>
+                <tr><td><strong>識別</strong></td><td>商品名・企業のロゴマーク</td><td>出願・登録が必要</td><td>商標権</td></tr>
+                <tr><td><strong>表現</strong></td><td>小説・イラスト・音楽・プログラム</td><td>無方式（自動発生）</td><td>著作権</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['特許権（新規高度な発明）', '意匠権（物品や画面外観）', '商標権（商品ロゴマーク）', '著作権（創作時自動発生）'],
         ans: 0, exp: '高度な技術的発明は特許権です（外観=意匠、ロゴ=商標、表現=著作権）。',
         elimReasons: {
@@ -303,7 +316,19 @@ const quizDataRaw = [
     {
         title: 'Q2. 権利の発生方式と存続期間',
         text: '図の比較表において、権利の性質として正しい記述はどれか。',
-        svg: `<svg viewBox="0 0 380 60" width="100%" style="max-width:380px;"><rect x="20" y="10" width="160" height="40" rx="5" fill="#2E1065" stroke="#F472B6"/><text x="100" y="34" fill="#FDE047" font-size="11" text-anchor="middle">産業財産権：出願登録制</text><rect x="200" y="10" width="160" height="40" rx="5" fill="#2E1065" stroke="#22D3EE"/><text x="280" y="34" fill="#86EFAC" font-size="11" text-anchor="middle">著作権：無方式主義</text></svg>`,
+        guideHint: '表2で「発生方式」と「存続期間」「更新の可否」を4つの選択肢と1つずつ突き合わせてみよう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表2：権利の発生方式と存続期間の比較</div>
+        <table class="mock-tbl">
+            <thead><tr><th>権利</th><th>発生方式</th><th>存続期間（原則）</th><th>更新</th></tr></thead>
+            <tbody>
+                <tr><td><strong>特許権</strong></td><td>出願・審査・登録</td><td>出願から20年</td><td>不可</td></tr>
+                <tr><td><strong>意匠権</strong></td><td>出願・審査・登録</td><td>出願から25年</td><td>不可</td></tr>
+                <tr><td><strong>商標権</strong></td><td>出願・審査・登録</td><td>登録から10年</td><td class="q-blank" data-reveal="更新可（半永久）">［ ？ ］</td></tr>
+                <tr><td><strong>著作権</strong></td><td>無方式（創作時）</td><td>著作者の死後70年</td><td>不要</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['著作権は登録制で死後50年', '商標権は10年更新で継続可', '商標権は無方式で自動発生', '特許権は何度でも更新可能'],
         ans: 1, exp: '商標権は10年ごとの更新手続きで半永久的に継続できます。著作権は原則死後70年です。',
         elimReasons: {
@@ -315,7 +340,35 @@ const quizDataRaw = [
     {
         title: 'Q3. 適法な引用の要件チェック',
         text: '図のチェック項目を踏まえ、他人の文章を適法に引用する条件として正しいものはどれか。',
-        svg: `<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="20" y="10" width="104" height="34" rx="5" fill="#3B0764" stroke="#22D3EE"/><text x="72" y="31" fill="#FFF" font-size="10" text-anchor="middle">①主従関係</text><rect x="138" y="10" width="104" height="34" rx="5" fill="#3B0764" stroke="#F472B6"/><text x="190" y="31" fill="#FFF" font-size="10" text-anchor="middle">②明確区分</text><rect x="256" y="10" width="104" height="34" rx="5" fill="#3B0764" stroke="#FDE047"/><text x="308" y="31" fill="#FFF" font-size="10" text-anchor="middle">③出所明示</text></svg>`,
+        guideHint: '「①主従」「②明確区分」「③出所明示」のどれか1つでも欠けていたり逆転している選択肢を外そう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図3：適法な「引用」成立チェックリスト</div>
+        <div class="mock-vis-dual">
+            <div class="mock-tbl-box">
+                <div class="mock-tbl-head">必須要件チェック</div>
+                <table class="mock-tbl">
+                    <thead><tr><th>項目</th><th>内容</th></tr></thead>
+                    <tbody>
+                        <tr><td>① <strong>主従関係</strong></td><td>自分の表現＝主 ／ 引用＝従</td></tr>
+                        <tr><td>② <strong>明確区分</strong></td><td>カギ括弧や枠線で明確に区別</td></tr>
+                        <tr><td>③ <strong>出所明示</strong></td><td>著者名・書名・URL等を明記</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mock-vis-svg-box">
+                <svg viewBox="0 0 320 120" role="img" aria-label="引用の主従バランス図">
+                    <rect x="0" y="0" width="320" height="120" rx="6" fill="#0B152B"/>
+                    <rect x="20" y="24" width="190" height="58" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+                    <text x="115" y="50" fill="#DCFCE7" font-size="12" font-weight="bold" text-anchor="middle">自分の考察（主）</text>
+                    <text x="115" y="68" fill="#86EFAC" font-size="10" text-anchor="middle">全体の大部分を占める</text>
+                    <rect x="220" y="34" width="80" height="48" rx="6" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 2"/>
+                    <text x="260" y="56" fill="#E0F2FE" font-size="10.5" font-weight="bold" text-anchor="middle">「引用」</text>
+                    <text x="260" y="72" fill="#93C5FD" font-size="9.5" text-anchor="middle">従・出典明記</text>
+                    <text x="160" y="106" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">※ 営利・非営利に関わらず要件を満たす必要あり</text>
+                </svg>
+            </div>
+        </div>
+    </div>`,
         opts: ['出所を省略しても適法になる', '引用が主で自分のが従でよい', '主従・区分・出所明示が必要', '非営利なら無断丸写しも適法'],
         ans: 2, exp: '自分の表現が主・引用が従の関係、明確な区別、出所明示などが適法な引用の必須要件です。',
         elimReasons: {
@@ -327,7 +380,30 @@ const quizDataRaw = [
     {
         title: 'Q4. CCライセンス記号の読み取り',
         text: '図のアイコン組合せ <code>BY - NC - ND</code> が示す利用条件として正しいものはどれか。',
-        svg: `<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="44" y="10" width="84" height="36" rx="18" fill="#1E293B" stroke="#22D3EE" stroke-width="2"/><text x="86" y="33" fill="#22D3EE" font-size="12" font-weight="bold" text-anchor="middle">BY</text><rect x="148" y="10" width="84" height="36" rx="18" fill="#1E293B" stroke="#F472B6" stroke-width="2"/><text x="190" y="33" fill="#F472B6" font-size="12" font-weight="bold" text-anchor="middle">NC</text><rect x="252" y="10" width="84" height="36" rx="18" fill="#1E293B" stroke="#FDE047" stroke-width="2"/><text x="294" y="33" fill="#FDE047" font-size="12" font-weight="bold" text-anchor="middle">ND</text></svg>`,
+        guideHint: '表4で今回付いている「BY・NC・ND」と、付いていない「SA（継承）」の区別を確認しよう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表4：CCライセンス 4記号の意味一覧</div>
+        <div class="mock-vis-svg-box" style="margin-bottom:8px;">
+            <svg viewBox="0 0 560 76" role="img" aria-label="CCライセンスBY-NC-ND表示">
+                <rect x="0" y="0" width="560" height="76" rx="6" fill="#0B152B"/>
+                <rect x="34" y="14" width="136" height="48" rx="24" fill="#1E293B" stroke="#22D3EE" stroke-width="2.5"/>
+                <text x="102" y="44" fill="#22D3EE" font-size="19" font-weight="bold" text-anchor="middle">BY</text>
+                <rect x="212" y="14" width="136" height="48" rx="24" fill="#1E293B" stroke="#F472B6" stroke-width="2.5"/>
+                <text x="280" y="44" fill="#F472B6" font-size="19" font-weight="bold" text-anchor="middle">NC</text>
+                <rect x="390" y="14" width="136" height="48" rx="24" fill="#1E293B" stroke="#FDE047" stroke-width="2.5"/>
+                <text x="458" y="44" fill="#FDE047" font-size="19" font-weight="bold" text-anchor="middle">ND</text>
+            </svg>
+        </div>
+        <table class="mock-tbl">
+            <thead><tr><th>記号</th><th>英語由来</th><th>意味のヒント</th><th>今回あり？</th></tr></thead>
+            <tbody>
+                <tr><td><strong>BY</strong></td><td>Attribution</td><td>著作者クレジットの扱い</td><td class="ok-mark">あり ○</td></tr>
+                <tr><td><strong>NC</strong></td><td>NonCommercial</td><td>営利目的の利用の扱い</td><td class="ok-mark">あり ○</td></tr>
+                <tr><td><strong>ND</strong></td><td>NoDerivatives</td><td>作品の加工・改変の扱い</td><td class="ok-mark">あり ○</td></tr>
+                <tr><td><strong>SA</strong></td><td>ShareAlike</td><td>同一条件での継承</td><td class="ng-mark">なし ×</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['商用利用OKで改変も自由', '表示・非営利・改変禁止のみ', '表示不要で継承だけが必要', '改変OKだが同じ条件で継承'],
         ans: 1, exp: 'BY=クレジット表示、NC=非営利、ND=改変禁止です（SAが継承）。',
         elimReasons: {
@@ -339,7 +415,29 @@ const quizDataRaw = [
     {
         title: 'Q5. カラーユニバーサルデザイン（CUD）',
         text: '図のように多様な色覚特性の利用者にも見やすいグラフ設計として最も適切なものはどれか。',
-        svg: `<svg viewBox="0 0 380 62" width="100%" style="max-width:380px;"><line x1="30" y1="22" x2="350" y2="22" stroke="#22D3EE" stroke-width="3"/><circle cx="190" cy="22" r="5" fill="#22D3EE"/><line x1="30" y1="44" x2="350" y2="44" stroke="#F472B6" stroke-width="3" stroke-dasharray="6 4"/><rect x="185" y="39" width="10" height="10" fill="#F472B6"/></svg>`,
+        guideHint: '図5の改善後のように「色＋何」を併用すると白黒印刷や多様な色覚でも区別しやすくなるかな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図5：色だけに頼らないグラフ設計（改善前 vs 改善後）</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 128" role="img" aria-label="カラーUD折れ線グラフ改善比較">
+                <rect x="0" y="0" width="560" height="128" rx="6" fill="#0B152B"/>
+                <rect x="18" y="16" width="246" height="96" rx="7" fill="#1E1B24" stroke="#EF4444" stroke-dasharray="4 3"/>
+                <text x="141" y="34" fill="#FCA5A5" font-size="11" font-weight="bold" text-anchor="middle">✕ 改善前（赤・緑の実線のみ）</text>
+                <line x1="40" y1="60" x2="242" y2="54" stroke="#DC2626" stroke-width="3"/>
+                <line x1="40" y1="84" x2="242" y2="74" stroke="#16A34A" stroke-width="3"/>
+                <text x="141" y="102" fill="#94A3B8" font-size="9.5" text-anchor="middle">色覚特性によっては同じ色に見え判別困難</text>
+                <rect x="296" y="16" width="246" height="96" rx="7" fill="#0C1F20" stroke="#34D399" stroke-width="1.8"/>
+                <text x="419" y="34" fill="#86EFAC" font-size="11" font-weight="bold" text-anchor="middle">○ 改善後（線種・形・ラベル併用）</text>
+                <line x1="318" y1="60" x2="478" y2="52" stroke="#38BDF8" stroke-width="3"/>
+                <circle cx="398" cy="56" r="5" fill="#38BDF8"/>
+                <text x="490" y="56" fill="#E0F2FE" font-size="10" font-weight="bold">系列A</text>
+                <line x1="318" y1="84" x2="478" y2="76" stroke="#F472B6" stroke-width="3" stroke-dasharray="7 4"/>
+                <rect x="393" y="75" width="10" height="10" fill="#F472B6"/>
+                <text x="490" y="80" fill="#FCE7F3" font-size="10" font-weight="bold">系列B</text>
+                <text x="419" y="102" fill="#A7F3D0" font-size="9.5" text-anchor="middle">白黒印刷でも誰でも確実に識別可能！</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['赤と緑の色差だけで区別', 'グラフの凡例をすべて省く', '色と形や線種も使い分ける', '背景と文字の明度差を弱く'],
         ans: 2, exp: '色だけでなく形・線種・ラベル・明度差を併用することで誰でも確実に識別できます。',
         elimReasons: {
@@ -351,7 +449,39 @@ const quizDataRaw = [
     {
         title: 'Q6. デザインの4原則（情報整理）',
         text: '図のレイアウトのように、同じグループの要素をまとめて端を揃える工夫として適切なものはどれか。',
-        svg: `<svg viewBox="0 0 380 60" width="100%" style="max-width:380px;"><rect x="30" y="10" width="140" height="40" rx="4" fill="#3B0764" stroke="#22D3EE"/><rect x="200" y="10" width="140" height="40" rx="4" fill="#3B0764" stroke="#F472B6"/><text x="100" y="34" fill="#FFF" font-size="11" text-anchor="middle">グループA</text><text x="270" y="34" fill="#FFF" font-size="11" text-anchor="middle">グループB</text></svg>`,
+        guideHint: '「同じ仲間は近づけ、見えない基準線で端を揃える」原則に当てはまる選択肢を選ぼう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図6：デザインの4原則（近接・整列・反復・対比）と配置例</div>
+        <div class="mock-vis-dual">
+            <div class="mock-vis-svg-box">
+                <svg viewBox="0 0 320 124" role="img" aria-label="近接と整列による情報整理図">
+                    <rect x="0" y="0" width="320" height="124" rx="6" fill="#0B152B"/>
+                    <line x1="28" y1="16" x2="28" y2="108" stroke="#F472B6" stroke-width="2" stroke-dasharray="4 3"/>
+                    <rect x="34" y="18" width="118" height="36" rx="5" fill="#1E293B" stroke="#22D3EE" stroke-width="1.6"/>
+                    <rect x="44" y="25" width="76" height="8" rx="2" fill="#FDE047"/>
+                    <rect x="44" y="38" width="96" height="7" rx="2" fill="#CBD5E1"/>
+                    <rect x="34" y="68" width="118" height="36" rx="5" fill="#1E293B" stroke="#22D3EE" stroke-width="1.6"/>
+                    <rect x="44" y="75" width="76" height="8" rx="2" fill="#FDE047"/>
+                    <rect x="44" y="88" width="96" height="7" rx="2" fill="#CBD5E1"/>
+                    <text x="166" y="40" fill="#7DD3FC" font-size="10.5" font-weight="bold">← グループA</text>
+                    <text x="166" y="90" fill="#7DD3FC" font-size="10.5" font-weight="bold">← グループB</text>
+                    <text x="234" y="62" fill="#F9A8D4" font-size="9.5" text-anchor="middle">左端ラインを</text>
+                    <text x="234" y="75" fill="#F9A8D4" font-size="9.5" text-anchor="middle">一直線に統一</text>
+                </svg>
+            </div>
+            <div class="mock-tbl-box">
+                <div class="mock-tbl-head">デザイン4原則まとめ</div>
+                <table class="mock-tbl">
+                    <tbody>
+                        <tr><th>近接</th><td>関連項目をまとめて離す</td></tr>
+                        <tr><th>整列</th><td>見えない軸で端を揃える</td></tr>
+                        <tr><th>反復</th><td>見出しや書式を統一する</td></tr>
+                        <tr><th>対比</th><td>重要度で強弱をつける</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>`,
         opts: ['全要素をバラバラに離す', '見出しも本文も同じ大きさ', '文字の開始位置をずらす', '関連項目は近づけ整列する'],
         ans: 3, exp: '関連する情報を近づける（近接）＋端を揃える（整列）ことで視認性が劇的に上がります。',
         elimReasons: {
